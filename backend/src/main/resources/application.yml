@@ -1,0 +1,59 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: insight-agent
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/insight_agent}
+    username: ${SPRING_DATASOURCE_USERNAME:insight}
+    password: ${SPRING_DATASOURCE_PASSWORD:insight}
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  flyway:
+    enabled: true
+  ai:
+    mcp:
+      server:
+        enabled: true
+        name: insight-agent
+        version: 0.1.0
+        instructions: "Enterprise support tools exposed by InsightAgent."
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+  metrics:
+    tags:
+      application: insight-agent
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+insight:
+  security:
+    jwt-secret: ${INSIGHT_SECURITY_JWT_SECRET:change-me-to-a-64-character-minimum-secret-for-production}
+    jwt-ttl-minutes: ${INSIGHT_SECURITY_JWT_TTL_MINUTES:720}
+  rag:
+    top-k: ${INSIGHT_RAG_TOP_K:5}
+    max-history-messages: ${INSIGHT_RAG_MAX_HISTORY_MESSAGES:8}
+    embedding-dimensions: ${INSIGHT_RAG_EMBEDDING_DIMENSIONS:384}
+  ai:
+    log-prompts: ${INSIGHT_AI_LOG_PROMPTS:false}
+
